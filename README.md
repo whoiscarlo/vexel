@@ -30,7 +30,7 @@ Everything runs on that Mac. Transcription (Whisper) and summaries (Gemma) run o
 
 | Folder | What |
 |---|---|
-| `web/` | The page: login, the call, mute, screen share, recording, uploads, past calls. TypeScript, Vite, `livekit-client` |
+| `web/` | The page: login, the call, mute, screen share, recording, uploads, past calls. SolidJS, Tailwind, TanStack Query, Vite, `livekit-client` |
 | `notes/` | The notes worker: chunks to audio, Whisper transcript, merge (in progress: Gemma summary, Obsidian note). Python 3.12, `uv` |
 | `livekit/` | LiveKit server config |
 | `scripts/` | `livekit.sh` and `server.sh` start the two servers |
@@ -99,5 +99,5 @@ scripts/server.sh                  # app server on :8080
 
 ```
 cd notes && uv run pytest          # 15 tests; one runs the real Whisper model (about 5 s)
-cd web && npx tsc --noEmit
+cd web && npm test && npm run lint && npx tsc --noEmit   # 45 tests
 ```

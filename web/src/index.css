@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Plain and dark, one screen. The colors the old style.css used, as tokens. */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-page: #121318;
+  --color-card: #1b1d24;
+  --color-line: #2c2f3a;
+  --color-body: #c9ccd6;
+  --color-strong: #f2f3f7;
+  --color-muted: #8a8f9e;
+  --color-accent: #6d8cff;
+  --color-danger: #e5484d;
+  --color-speaking: #3dd68c;
+  --color-warning: #f5a524;
+
+  --animate-blink: blink 1.6s ease-in-out infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0.3;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
