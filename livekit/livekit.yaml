@@ -1,5 +1,6 @@
 # LiveKit server config for Vexel. Started by scripts/livekit.sh, which adds
-# the API keys (from .env) and the Mac's Tailscale address on the command line.
+# the Mac's Tailscale address and the addresses to listen on; the API keys
+# come from .env through the LIVEKIT_KEYS environment variable.
 port: 7880
 log_level: info
 
@@ -10,6 +11,11 @@ rtc:
   port_range_end: 50100
   # Tailscale gives a fixed private address, so no public IP lookup.
   use_external_ip: false
+  # Offer call audio only on the Tailscale address (100.64.0.0/10), so the
+  # media ports never open on the home Wi-Fi.
+  ips:
+    includes:
+      - 100.64.0.0/10
 
 room:
   # Vexel has one room for two people.

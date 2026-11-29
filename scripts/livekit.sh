@@ -29,8 +29,15 @@ if [[ -z "$tailscale_ip" ]]; then
   exit 1
 fi
 
+# The keys go in through the environment, not --keys: anything on the command
+# line can be read by every program on the Mac through ps.
+export LIVEKIT_KEYS="$VEXEL_LIVEKIT_API_KEY: $VEXEL_LIVEKIT_API_SECRET"
+
+# Listen only on this Mac (for tailscale serve) and on Tailscale, never on the
+# home Wi-Fi or any other network.
 exec livekit-server \
   --config "$repo_dir/livekit/livekit.yaml" \
-  --keys "$VEXEL_LIVEKIT_API_KEY: $VEXEL_LIVEKIT_API_SECRET" \
   --webhook.api_key "$VEXEL_LIVEKIT_API_KEY" \
+  --bind 127.0.0.1 \
+  --bind "$tailscale_ip" \
   --node-ip "$tailscale_ip"
