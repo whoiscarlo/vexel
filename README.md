@@ -84,7 +84,7 @@ tailscale serve --bg --https=7443 http://127.0.0.1:7880   # LiveKit
 
 Then share the Mac with your friend: in the Tailscale admin page, open Machines, find the Mac, and choose Share. They install Tailscale, accept, and open `https://<your-mac>.<your-tailnet>.ts.net:8443`.
 
-The live audio goes straight to LiveKit on the Mac's Tailscale address, on UDP 50000 to 50100 and TCP 7881. If the call connects but nobody hears anything, the macOS firewall is blocking `livekit-server`.
+The live audio goes straight to LiveKit on the Mac's Tailscale address, on UDP 50000 to 50100. LiveKit listens only on the Mac itself and on Tailscale, never on the home Wi-Fi, and its TCP backup route (7881) is turned off. If the call connects but nobody hears anything, the macOS firewall is blocking `livekit-server`.
 
 ## Run
 

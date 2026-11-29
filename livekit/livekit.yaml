@@ -6,13 +6,16 @@ log_level: info
 
 rtc:
   # Media for the call. The friend reaches these over Tailscale.
-  tcp_port: 7881
+  # 0 turns off LiveKit's TCP backup route (normally 7881). Its port listens on
+  # every network, and Tailscale always gives a working UDP route anyway.
+  tcp_port: 0
   port_range_start: 50000
   port_range_end: 50100
   # Tailscale gives a fixed private address, so no public IP lookup.
   use_external_ip: false
-  # Offer call audio only on the Tailscale address (100.64.0.0/10), so the
-  # media ports never open on the home Wi-Fi.
+  # Offer call audio only on Tailscale addresses (100.64.0.0/10), so the UDP
+  # media ports don't open on the home Wi-Fi. Some phone hotspots use this
+  # range too.
   ips:
     includes:
       - 100.64.0.0/10
