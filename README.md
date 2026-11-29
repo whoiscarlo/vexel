@@ -34,6 +34,7 @@ Everything runs on that Mac. Transcription (Whisper) and summaries (Gemma) run o
 | `notes/` | The notes worker: chunks to audio, Whisper transcript, merge (in progress: Gemma summary, Obsidian note). Python 3.12, `uv` |
 | `livekit/` | LiveKit server config |
 | `scripts/` | `livekit.sh` and `server.sh` start the two servers |
+| `docs/` | Where the project stands and the plans for what's next. Start with `docs/README.md` |
 
 **Not in this repo:** the Go app server, which handles login, join tokens, saving chunks and the call lifecycle. It lives in a separate private monorepo and is started by `scripts/server.sh`. Without it, the page has nothing to talk to.
 
