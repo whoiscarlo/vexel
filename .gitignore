@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Build output and dependencies
+node_modules/
+web/dist/
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Test output
+e2e/test-results/
+e2e/playwright-report/
+
+.DS_Store

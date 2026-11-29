@@ -1,0 +1,27 @@
+[project]
+name = "notes"
+version = "0.1.0"
+description = "Turns Vexel call recordings into transcripts and Obsidian notes"
+authors = [
+    { name = "Carlo Nyte", email = "carlo@freshlogic.io" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mlx-whisper>=0.4.3",
+    "ollama>=0.6.3",
+]
+
+[project.scripts]
+notes = "notes:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+markers = ["slow: runs the real Whisper model (about 10 s)"]

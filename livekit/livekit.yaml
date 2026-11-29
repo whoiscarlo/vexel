@@ -1,0 +1,25 @@
+# LiveKit server config for Vexel. Started by scripts/livekit.sh, which adds
+# the API keys (from .env) and the Mac's Tailscale address on the command line.
+port: 7880
+log_level: info
+
+rtc:
+  # Media for the call. The friend reaches these over Tailscale.
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  # Tailscale gives a fixed private address, so no public IP lookup.
+  use_external_ip: false
+
+room:
+  # Vexel has one room for two people.
+  max_participants: 2
+  empty_timeout: 300
+  # Close the room 30 s after the last person leaves, so a reload doesn't end the call.
+  departure_timeout: 30
+
+webhook:
+  # api_key comes from .env through scripts/livekit.sh (--webhook.api_key).
+  # LiveKit signs each event with that key's secret; the server checks it.
+  urls:
+    - http://127.0.0.1:8080/api/room-events
